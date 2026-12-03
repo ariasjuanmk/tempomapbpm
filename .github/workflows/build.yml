@@ -101,14 +101,24 @@ jobs:
           cp INSTALAR.md dist/TempoMapBPM/
           cd dist
           if [ "$RUNNER_OS" = "Windows" ]; then
-            7z a "TempoMapBPM-${{ matrix.name }}.zip" TempoMapBPM > /dev/null
+            # Con la herramienta de Windows, para que el Explorador lo abra sin problemas.
+            powershell -NoProfile -Command "Compress-Archive -Path TempoMapBPM -DestinationPath 'TempoMapBPM-${{ matrix.name }}.zip' -Force"
           else
             # ditto conserva los permisos y atributos de los bundles de Mac
             if [ "$RUNNER_OS" = "macOS" ]; then ditto -c -k --keepParent TempoMapBPM "TempoMapBPM-${{ matrix.name }}.zip";
             else zip -qry "TempoMapBPM-${{ matrix.name }}.zip" TempoMapBPM; fi
           fi
 
+      # Windows: se sube la carpeta tal cual, así GitHub la entrega en un solo .zip.
+      # Mac y Linux: se sube el .zip propio, porque conserva los permisos de los programas.
       - uses: actions/upload-artifact@v4
+        if: runner.os == 'Windows'
+        with:
+          name: TempoMapBPM-${{ matrix.name }}
+          path: dist/TempoMapBPM
+
+      - uses: actions/upload-artifact@v4
+        if: runner.os != 'Windows'
         with:
           name: TempoMapBPM-${{ matrix.name }}
           path: dist/TempoMapBPM-${{ matrix.name }}.zip
