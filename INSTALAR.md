@@ -1,5 +1,7 @@
 # Cómo instalar TempoMap BPM
 
+*by Juan Simón Arias*
+
 Es gratis y no tiene instalador: solo hay que copiar el plugin a la carpeta correcta.
 Como no está firmado con una cuenta paga de Apple o Microsoft, la compu puede avisar que
 es de un "desarrollador no identificado". Es normal; abajo está cómo seguir.

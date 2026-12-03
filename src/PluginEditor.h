@@ -66,7 +66,7 @@ private:
     TempoMapProcessor::Snapshot snap;
     int lastVersion = -1;
 
-    juce::Label title, sourceLabel, statusLabel;
+    juce::Label title, byline, sourceLabel, statusLabel;
     juce::TextButton captureBtn, loadBtn, analyzeBtn, halfBtn { TXT ("÷2") }, dblBtn { TXT ("×2") }, renderBtn, folderBtn;
     juce::Label guideLbl, targetLbl, modeLbl;
     juce::TextEditor guideEd, targetEd;

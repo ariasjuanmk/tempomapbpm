@@ -1,5 +1,7 @@
 # TempoMap BPM
 
+*by Juan Simón Arias*
+
 Plugin VST3 / AU (y app independiente) que:
 
 - **captura** la canción desde la pista del DAW (o la carga de un archivo),

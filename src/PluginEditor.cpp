@@ -187,6 +187,10 @@ TempoMapEditor::TempoMapEditor (TempoMapProcessor& p) : AudioProcessorEditor (&p
     title.setText ("TempoMap BPM", juce::dontSendNotification);
     title.setFont (juce::FontOptions (24.0f, juce::Font::bold));
     addAndMakeVisible (title);
+    byline.setText (TXT ("by Juan Simón Arias"), juce::dontSendNotification);
+    byline.setFont (juce::FontOptions (15.0f));
+    byline.setColour (juce::Label::textColourId, ui::mute);
+    addAndMakeVisible (byline);
 
     sourceLabel.setColour (juce::Label::textColourId, ui::mute);
     statusLabel.setColour (juce::Label::textColourId, ui::mute);
@@ -378,7 +382,8 @@ void TempoMapEditor::resized()
 {
     auto r = getLocalBounds().reduced (16);
     auto head = r.removeFromTop (40);
-    title.setBounds (head.removeFromLeft (260));
+    title.setBounds (head.removeFromLeft (182));
+    byline.setBounds (head.removeFromLeft (240).withTrimmedTop (5));
     r.removeFromTop (6);
 
     auto bottom = r.removeFromBottom (40);

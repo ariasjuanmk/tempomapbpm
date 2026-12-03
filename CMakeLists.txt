@@ -26,10 +26,11 @@ if(APPLE)
     list(APPEND TEMPOMAP_FORMATS AU)
 endif()
 
-# Cambiá COMPANY_NAME y los códigos si querés (4 letras; el de fabricante con al menos una mayúscula).
+# Fabricante: sin tilde a propósito (algunos sistemas no la aceptan en este campo).
+# Los códigos no se cambian: identifican al plugin en los proyectos ya guardados.
 juce_add_plugin(TempoMapBPM
-    COMPANY_NAME "Mi Estudio"
-    BUNDLE_ID com.miestudio.tempomapbpm
+    COMPANY_NAME "Juan Simon Arias"
+    BUNDLE_ID com.juansimonarias.tempomapbpm
     PLUGIN_MANUFACTURER_CODE Mest
     PLUGIN_CODE Tmbp
     FORMATS ${TEMPOMAP_FORMATS}
